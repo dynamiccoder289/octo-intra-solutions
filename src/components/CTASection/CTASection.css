@@ -1,0 +1,122 @@
+.cta {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 50%, var(--secondary-dark) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta__container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.cta__content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cta__title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.cta__desc {
+  font-size: 1.05rem;
+  color: var(--silver);
+  line-height: 1.7;
+}
+
+.cta__actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta__btn-outline {
+  border-color: rgba(200, 216, 232, 0.4);
+  color: var(--silver);
+}
+
+.cta__btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(0, 196, 212, 0.1);
+}
+
+/* ─── Decoration ─────────────────────────────────────────────────────────── */
+.cta__decoration {
+  position: relative;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta__circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cta__circle--1 {
+  width: 220px;
+  height: 220px;
+  animation: spinSlow 25s linear infinite;
+}
+
+.cta__circle--2 {
+  width: 160px;
+  height: 160px;
+  border-style: dashed;
+  animation: spinSlow 18s linear infinite reverse;
+}
+
+.cta__icon-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  z-index: 1;
+}
+
+.cta__icon-item {
+  font-size: 1.6rem;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.cta__icon-item:hover {
+  background: rgba(14, 143, 163, 0.25);
+  transform: scale(1.1);
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .cta__container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .cta__decoration {
+    display: none;
+  }
+}
