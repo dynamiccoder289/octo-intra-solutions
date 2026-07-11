@@ -101,7 +101,7 @@
 /* ─── TEAM ───────────────────────────────────────────────────────────────── */
 .about-team { padding:96px 0; background:var(--off-white); }
 .about-team__container { max-width:1280px; margin:0 auto; padding:0 24px; }
-.about-team__grid { display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+.about-team__grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; max-width:720px; margin:0 auto; }
 
 .team-card {
   background:var(--white); border-radius:var(--radius-lg); padding:28px 20px; text-align:center;

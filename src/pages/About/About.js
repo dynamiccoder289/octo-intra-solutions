@@ -13,10 +13,8 @@ const values = [
 ];
 
 const team = [
-  { name: 'Arjun Mehta', role: 'Founder & CEO', avatar: 'AM', bio: '15+ years in HR consulting across MNCs and startups. Passionate about building purpose-led organizations.' },
-  { name: 'Divya Nair', role: 'Head of Recruitment', avatar: 'DN', bio: 'Expert in engineering and IT talent acquisition with a track record of 200+ leadership placements.' },
-  { name: 'Rohan Singh', role: 'Head of Compliance', avatar: 'RS', bio: 'Labour law specialist ensuring seamless statutory compliance for 100+ corporate clients.' },
-  { name: 'Kavitha Rao', role: 'Training Lead', avatar: 'KR', bio: 'Certified L&D consultant with experience designing programs for Fortune 500 companies across India.' },
+  { name: 'Mulla Hussain Basha', role: 'CEO', avatar: 'MH', bio: 'Visionary leader driving Octo Intra Solutions with a passion for connecting talent with opportunity and building purpose-led organizations.' },
+  { name: 'Mohan Krishna P', role: 'Managing Director', avatar: 'MK', bio: 'Strategic leader overseeing operations and growth, committed to delivering quality workforce solutions across industries.' },
 ];
 
 export default function About() {
