@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import './Contact.css';
 
 const offices = [
-  { city: 'Bangalore', address: 'Koramangala, Bangalore – 560034, Karnataka', phone: '+91 98765 43210', email: 'bangalore@octointra.com' },
+  { city: 'Bangalore', address: 'Koramangala, Bangalore – 560034, Karnataka', phone: '+91 9908495500', email: 'bangalore@octointra.com' },
   { city: 'Mumbai', address: 'Bandra Kurla Complex, Mumbai – 400051, Maharashtra', phone: '+91 98765 43211', email: 'mumbai@octointra.com' },
   { city: 'Delhi NCR', address: 'Cyber City, Gurugram – 122002, Haryana', phone: '+91 98765 43212', email: 'delhi@octointra.com' },
 ];
@@ -87,7 +87,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <div className="contact-info__item-label">Phone</div>
-                  <div className="contact-info__item-value">+91 98765 43210</div>
+                  <div className="contact-info__item-value">+91 9908495500</div>
                 </div>
               </div>
               <div className="contact-info__item">
@@ -99,7 +99,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <div className="contact-info__item-label">Email</div>
-                  <div className="contact-info__item-value">info@octointra.com</div>
+                  <div className="contact-info__item-value">octointrasolutionspvtltd.com</div>
                 </div>
               </div>
               <div className="contact-info__item">

@@ -942,3 +942,15 @@
     color: var(--dark-gray);
   }
 }
+
+/* ─── Submit error message ──────────────────────────────────────────── */
+.pf-submit-error {
+  margin-top: .75rem;
+  padding: .6rem 1rem;
+  border-radius: 8px;
+  background: #fff1f1;
+  border: 1px solid #f5c2c2;
+  color: #b91c1c;
+  font-size: .85rem;
+  text-align: center;
+}

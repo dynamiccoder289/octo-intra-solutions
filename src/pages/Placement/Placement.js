@@ -1,5 +1,14 @@
 import React, { useState, useRef, useEffect } from 'react';
+import emailjs from '@emailjs/browser';
 import './Placement.css';
+
+const SERVICE_ID  = process.env.REACT_APP_EMAILJS_SERVICE_ID  || 'service_v3mgwet';
+const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || 'template_q7jao9n';
+const PUBLIC_KEY  = process.env.REACT_APP_EMAILJS_PUBLIC_KEY  || '2-2UL516U-ZEmJc_A';
+const IMGBB_KEY   = process.env.REACT_APP_IMGBB_API_KEY        || '4d8fe0ab8604d59390922849885e8d5b';
+
+// Initialise once at module load — @emailjs/browser v4 requires options object
+emailjs.init({ publicKey: PUBLIC_KEY });
 
 /* ─── Data ─────────────────────────────────────────────────────────────── */
 const steps = [
@@ -57,6 +66,8 @@ const Field = ({ id, label, required, children, error }) => (
 export default function Placement() {
   const [formData, setFormData]     = useState(EMPTY_FORM);
   const [submitted, setSubmitted]   = useState(false);
+  const [sending, setSending]       = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [errors, setErrors]         = useState({});
   const [photoPreview, setPhotoPreview] = useState(null);
   const [currentStep, setCurrentStep]   = useState(1);
@@ -143,9 +154,7 @@ export default function Placement() {
       if (!formData.qualification.trim()) e.qualification = 'Qualification is required';
       if (!formData.collegeName.trim())   e.collegeName   = 'College / University required';
     }
-    if (step === 4) {
-      if (!formData.role.trim()) e.role = 'Desired role is required';
-    }
+    // Step 4 has no required fields – role is optional
     return e;
   };
 
@@ -161,11 +170,66 @@ export default function Placement() {
     setCurrentStep(s => s - 1);
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = async (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    // Guard: only submit when the user is actually on step 4
+    if (currentStep !== 4) return;
     const v = validateStep(4);
     if (Object.keys(v).length) { setErrors(v); return; }
-    setSubmitted(true);
+
+    setSending(true);
+    setSubmitError('');
+
+    try {
+      // ── Step 1: Upload photo to ImgBB and get a public URL ──
+      let photoUrl = '';
+      if (formData.photo) {
+        const imgbbKey = IMGBB_KEY;
+        const imgFormData = new FormData();
+        imgFormData.append('image', formData.photo);
+
+        const imgRes = await fetch(
+          `https://api.imgbb.com/1/upload?key=${imgbbKey}`,
+          { method: 'POST', body: imgFormData }
+        );
+        const imgData = await imgRes.json();
+
+        if (imgData.success) {
+          photoUrl = imgData.data.url;
+        } else {
+          console.warn('ImgBB upload failed:', imgData);
+          // Non-fatal — proceed without photo
+        }
+      }
+
+      // ── Step 2: Send email via EmailJS with the hosted photo URL ──
+      const now = new Date();
+      const templateParams = {
+        name:          formData.name,
+        email:         formData.email,
+        phone:         formData.phone,
+        gender:        formData.gender,
+        dob:           formData.dob,
+        bloodGroup:    formData.bloodGroup || 'Not specified',
+        aadhar:        formData.aadhar,
+        permAddress:   formData.permAddress,
+        qualification: formData.qualification,
+        collegeName:   formData.collegeName,
+        role:          formData.role || 'Not specified',
+        photo:         photoUrl,
+        time:          now.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        message:       '',
+      };
+
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams);
+      setSubmitted(true);
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      const msg = err?.text || err?.message || JSON.stringify(err);
+      setSubmitError(`Send failed: ${msg}. Please try again or contact us directly.`);
+    } finally {
+      setSending(false);
+    }
   };
 
   const resetForm = () => {
@@ -173,6 +237,8 @@ export default function Placement() {
     setFormData(EMPTY_FORM);
     setPhotoPreview(null);
     setErrors({});
+    setSubmitError('');
+    setSending(false);
     setCurrentStep(1);
   };
 
@@ -285,7 +351,7 @@ export default function Placement() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} noValidate className="pf-form">
+              <form noValidate className="pf-form">
 
                 {/* Step progress bar */}
                 <div className="pf-progress">
@@ -458,7 +524,7 @@ export default function Placement() {
                     </div>
                     <Field id="role" label="Desired Role / Industry">
                       <input id="role" name="role" type="text"
-                        className={`pf-input`}
+                        className="pf-input"
                         placeholder="e.g. Software Engineer, HR Manager, Sales Executive…"
                         value={formData.role} onChange={handleChange} />
                     </Field>
@@ -478,7 +544,7 @@ export default function Placement() {
                 {/* Navigation buttons */}
                 <div className="pf-nav">
                   {currentStep > 1 && (
-                    <button type="button" className="pf-btn-back" onClick={goBack}>
+                    <button type="button" className="pf-btn-back" onClick={goBack} disabled={sending}>
                       ← Back
                     </button>
                   )}
@@ -487,14 +553,23 @@ export default function Placement() {
                       Continue →
                     </button>
                   ) : (
-                    <button type="submit" className="pf-btn-submit">
-                      Submit Application
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5">
-                        <polyline points="20 6 9 17 4 12"/>
-                      </svg>
+                    <button type="button" className="pf-btn-submit" onClick={handleSubmit} disabled={sending}>
+                      {sending ? (
+                        <>Submitting…</>
+                      ) : (
+                        <>
+                          Submit Application
+                          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5">
+                            <polyline points="20 6 9 17 4 12"/>
+                          </svg>
+                        </>
+                      )}
                     </button>
                   )}
                 </div>
+                {submitError && (
+                  <p className="pf-submit-error">{submitError}</p>
+                )}
 
               </form>
             )}
@@ -512,7 +587,7 @@ export default function Placement() {
             <a href="tel:+919876543210" className="btn-cta-solid">
               📞 Call Us Now
             </a>
-            <a href="mailto:info@octointra.com" className="btn-cta-border">
+            <a href="mailto:octointrasolutionspvtltd.com" className="btn-cta-border">
               ✉️ Email Us
             </a>
           </div>
