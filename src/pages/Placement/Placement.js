@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { Fragment, useState, useRef, useEffect } from 'react';
+import { Helmet } from 'react-helmet-async';
 import emailjs from '@emailjs/browser';
 import './Placement.css';
 
@@ -244,6 +245,25 @@ export default function Placement() {
 
   return (
     <div className="placement-page">
+      <Helmet>
+        <title>Placement Registration | Octo Intra Solutions</title>
+        <meta
+          name="description"
+          content="Register your profile with Octo Intra Solutions and get matched to the right job opportunities across India. Free for all candidates."
+        />
+        <meta
+          name="keywords"
+          content="job placement Bangalore, job registration India, find jobs, placement consultant, career opportunities, job seekers India"
+        />
+        <link rel="canonical" href="https://octointra.com/placement" />
+        <meta property="og:title" content="Placement Registration | Octo Intra Solutions" />
+        <meta
+          property="og:description"
+          content="Register your profile and get matched to jobs across India. Free, fast, and hassle-free placement support."
+        />
+        <meta property="og:url" content="https://octointra.com/placement" />
+        <meta property="og:type" content="website" />
+      </Helmet>
 
       {/* ── HERO ── */}
       <div className="pl-hero">
@@ -356,7 +376,7 @@ export default function Placement() {
                 {/* Step progress bar */}
                 <div className="pf-progress">
                   {FORM_STEPS.map((fs, i) => (
-                    <React.Fragment key={fs.id}>
+                    <Fragment key={fs.id}>
                       <div className={`pf-progress__step${currentStep === fs.id ? ' active' : ''}${currentStep > fs.id ? ' done' : ''}`}>
                         <div className="pf-progress__circle">
                           {currentStep > fs.id
@@ -369,7 +389,7 @@ export default function Placement() {
                       {i < FORM_STEPS.length - 1 && (
                         <div className={`pf-progress__line${currentStep > fs.id ? ' done' : ''}`} />
                       )}
-                    </React.Fragment>
+                    </Fragment>
                   ))}
                 </div>
 

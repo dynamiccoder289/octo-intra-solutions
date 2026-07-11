@@ -1,4 +1,4 @@
-import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import logo from '../../assets/octo-intra-logo.png';
 import './About.css';
@@ -20,8 +20,47 @@ const team = [
 ];
 
 export default function About() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About Octo Intra Solutions',
+    url: 'https://octointra.com/about',
+    description:
+      'Learn about Octo Intra Solutions — a Bangalore-based workforce and staffing company founded in 2026, serving 6+ industries across India.',
+    mainEntity: {
+      '@type': 'Organization',
+      name: 'Octo Intra Solutions',
+      foundingDate: '2026',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Bangalore',
+        addressCountry: 'IN',
+      },
+    },
+  };
+
   return (
     <div className="about-page">
+      <Helmet>
+        <title>About Us | Octo Intra Solutions</title>
+        <meta
+          name="description"
+          content="Learn about Octo Intra Solutions — a Bangalore-based workforce partner founded in 2026. Our mission, values, and team dedicated to smarter hiring."
+        />
+        <meta
+          name="keywords"
+          content="about Octo Intra Solutions, HR company Bangalore, staffing company India, recruitment firm, workforce partner"
+        />
+        <link rel="canonical" href="https://octointra.com/about" />
+        <meta property="og:title" content="About Us | Octo Intra Solutions" />
+        <meta
+          property="og:description"
+          content="Octo Intra Solutions — a fresh, agile workforce partner on a mission to make hiring faster, smarter, and more human."
+        />
+        <meta property="og:url" content="https://octointra.com/about" />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      </Helmet>
 
       {/* ── PAGE HERO ── */}
       <div className="page-hero">

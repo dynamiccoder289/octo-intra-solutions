@@ -1,4 +1,4 @@
-import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import logo from '../../assets/octo-intra-logo.png';
 import './Home.css';
@@ -84,8 +84,53 @@ const whyUs = [
 
 /* ─── Component ─────────────────────────────────────────────────────────── */
 export default function Home() {
+  const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Octo Intra Solutions',
+    url: 'https://octointra.com',
+    logo: 'https://octointra.com/logo.png',
+    description:
+      'Octo Intra Solutions is an end-to-end workforce partner delivering permanent staffing, contract hiring, executive search, and HR consulting.',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bangalore',
+      addressCountry: 'IN',
+    },
+    sameAs: [],
+    foundingDate: '2026',
+    serviceType: [
+      'Permanent Staffing',
+      'Contract Staffing',
+      'Background Verification',
+      'Payroll Management',
+      'Training & Development',
+      'Executive Search',
+    ],
+  };
+
   return (
     <div className="home">
+      <Helmet>
+        <title>Octo Intra Solutions | Recruitment & Workforce Solutions</title>
+        <meta
+          name="description"
+          content="Octo Intra Solutions is your end-to-end workforce partner — permanent staffing, contract hiring, executive search, payroll, and HR consulting across India."
+        />
+        <meta
+          name="keywords"
+          content="recruitment agency Bangalore, staffing solutions India, permanent staffing, contract staffing, executive search, payroll management, HR consulting"
+        />
+        <link rel="canonical" href="https://octointra.com/" />
+        <meta property="og:title" content="Octo Intra Solutions | Recruitment & Workforce Solutions" />
+        <meta
+          property="og:description"
+          content="End-to-end workforce partner — staffing, hiring, executive search and HR consulting."
+        />
+        <meta property="og:url" content="https://octointra.com/" />
+        <meta property="og:type" content="website" />
+        <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
+      </Helmet>
 
       {/* ── HERO ── */}
       <section className="home-hero">
