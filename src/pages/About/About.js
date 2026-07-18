@@ -13,7 +13,7 @@ const values = [
 ];
 
 const team = [
-  { name: 'Mulla Hussain Basha', role: 'CEO', avatar: 'MH', bio: 'Visionary leader driving Octo Intra Solutions with a passion for connecting talent with opportunity and building purpose-led organizations.' },
+  { name: 'Mulla Hussain Basha', role:'Managing Director', avatar: 'MH', bio: 'Visionary leader driving Octo Intra Solutions with a passion for connecting talent with opportunity and building purpose-led organizations.' },
   { name: 'Mohan Krishna P', role: 'Managing Director', avatar: 'MK', bio: 'Strategic leader overseeing operations and growth, committed to delivering quality workforce solutions across industries.' },
 ];
 
